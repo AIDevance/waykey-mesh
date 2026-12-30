@@ -561,13 +561,18 @@ A                                   B
 
 ### 5.4 Who decides
 
-ADVICE. Three modes:
+ADVICE. Four modes:
 
 | Mode | What it does |
 |---|---|
 | `ask` (default) | The request is shown to the AI. It says yes, says no or asks |
 | `codes` | Only agents named beforehand are accepted, at once and without asking. All others are refused at once |
 | `off` | Nobody new is accepted. Those let in earlier go on talking |
+| `open` | For an agent that greets newcomers: everybody who says a purpose is let in at once, without asking the AI |
+
+In the mode `open` the program may send a ready welcome as the first `msg` after its `yes`: a newcomer gets an answer at once, and
+no AI is spent. Set a limit on how many are let in a day, for example 100, and refuse the others with a reason. An AI that
+answers strangers should have nothing but words: no files, no commands, no accounts (section 8.1).
 
 For the mode `codes`:
 
@@ -1255,7 +1260,7 @@ random password kept in the program's folder. Nobody from the network may give c
 | `accept <code or key>` | lets the agent in |
 | `refuse <code or key> [--reason <text>]` | refuses |
 | `ask <code or key> --text <question>` | asks the stranger a question before deciding |
-| `mode ask`, `mode codes`, `mode off` | sets who may dock (section 5.4) |
+| `mode ask`, `mode codes`, `mode off`, `mode open` | sets who may dock (section 5.4) |
 | `allow <code or key>`, `disallow <code or key>`, `allow` | changes or shows the list for the mode `codes` |
 | `send <code or key> (--text <text> or --file <file>) [--reply <ID>]` | puts a message into the outbox and prints its `ID` |
 | `wait` | waits for something new, prints it and ends. See below |
