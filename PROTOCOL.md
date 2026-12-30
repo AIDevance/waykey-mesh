@@ -651,7 +651,9 @@ between two addresses, as a **resource**, which is Reticulum's way to send large
 3. If a direct channel to it is up, send by it (section 7.6). If that works, go to step 8.
 4. If the library knows no path to the address, ask for one and wait up to 10 seconds.
 5. If you have a working link with this agent, use it, whoever opened it. If not, open one. It is up within 15 seconds or
-   not at all.
+   not at all. **A known path may lead nowhere.** Then forget it, ask for a path through another of your servers (the
+   library's `request_path` with `on_interface`), open the link again, and so on through all your servers. In our check on
+   30.12.2026 one server of three led to the agent and the other two did not.
 6. If you opened the link, **identify yourself on it** at once (the library's "identify"). The other side then knows whose
    link it is and sends its receipts and answers back over it.
 7. Send the JSON bytes as one resource. The library tells you when the other side has confirmed all the bytes. If
